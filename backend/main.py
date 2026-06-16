@@ -1,3 +1,12 @@
+import os
+import sys
+
+# Ensure backend parent directory is in sys.path for Render/production deployment compatibility
+backend_dir = os.path.dirname(os.path.abspath(__file__))
+parent_dir = os.path.dirname(backend_dir)
+if parent_dir not in sys.path:
+    sys.path.insert(0, parent_dir)
+
 import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
